@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="style.css" rel="stylesheet">
+        <title> HOW MUCH DO YOU KNOW KRITIKA ??</title>
+        <script>
+            let score = 0;
+            let playerName= "";
+            function saveName(btn){
+                const input = document.getElementById("friendName");
+                const name = input.value.trim();
+                if (name === ""){
+                    alert("Please enter your name first!");
+                    return;
+                }
+                playerName = name;
+                document.getElementById("nameGreeting").innerText = "Welcome, "+ playerName;
+                input.disabled = true;
+                btn.disabled = true;
+            }
+
+            function showFinalScore(){
+                if (playerName === ""){
+                    alert("Please enter and lock your name at the top first!");
+                    return;
+                }
+                let message ="";
+                if (score===5){
+                    message = "OMG 5/5! Certified bestie!";                   
+                }
+                else if (score >= 3){
+                    message = "Pretty good! You Know Kritika quite well!"
+                }
+                else{
+                    message = "Do we know each other?"
+                }
+
+                document.getElementById("scoreDisplay").innerText = playerName +" scored: "+score +"/5";
+                document.getElementById("scoreMessage").innerText = message;
+            }
+
+            function disableButtons(content)
+            {
+                const fn = content.getAttribute("onclick");
+                const buttons = document.querySelectorAll(`button[onclick="${fn}"]`);
+                buttons.forEach(function(btn){
+                    btn.disabled = true;
+                });
+            }
+
+            // for mcq
+            function checkAns1(content){
+                const correctPlaceholder = document.getElementById("correctAns1")
+
+                if(content.innerText != "Purple"){
+                    content.style.background = "red";
+                }else{
+                    content.style.background = "green";
+                    score++;
+                }
+                disableButtons(content)
+            }
+            function checkAns2(content){
+                const correctPlaceholder = document.getElementById("correctAns2")
+
+                if(content.innerText != "Belle"){
+                    content.style.background = "red";
+                }else{
+                    content.style.background = "green";
+                    score++;
+                }
+                disableButtons(content)
+
+            }
+            function checkAns3(content){
+                const correctPlaceholder = document.getElementById("correctAns3")
+
+                if(content.innerText != "Sweet"){
+                    content.style.background = "red";
+                }else{
+                    content.style.background = "green";
+                    score++;
+                }
+                disableButtons(content)
+
+            }
+            function checkAns4(content){
+                const correctPlaceholder = document.getElementById("correctAns4")
+
+                if(content.innerText != "Both"){
+                    content.style.background = "red";
+                }else{
+                    content.style.background = "green";
+                    score++;
+                }
+                disableButtons(content)
+
+            }
+            function checkAns5(content){
+                const correctPlaceholder = document.getElementById("correctAns5")
+
+                if(content.innerText != "Chocolate"){
+                    content.style.background = "red";
+                }else{
+                    content.style.background = "green";
+                    score++;
+                }
+                disableButtons(content)
+
+            }
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>HOW MUCH DO YOU KNOW KRITIKA ??</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <hr>
+                <h2>LET'S START THE QUIZ...</h2>
+                
+                <h2>Enter your name to start: </h2>
+                <p id = "nameGreeting"></p>
+                <form onsubmit="return false;">
+                    <input type="text" id="friendName" placeholder = "Your name">
+                    <button type="button" onclick="saveName(this)">Lock Name</button>
+                </form>
+                <hr>
+                <!--Add multiple choice question here -->
+                 <h3>Kritika's favourite colour is</h3>
+                 <p id="correctAns1"></p>
+                 <button onclick="checkAns1(this)">Pink</button>
+                 <button onclick="checkAns1(this)">Blue</button>
+                 <button onclick="checkAns1(this)">Purple</button>
+                 <button onclick="checkAns1(this)">Black</button>
+        
+                  <h3>Kritika's favourite disney princess is</h3>
+                 <p id="correctAns2"></p>
+                 <button onclick="checkAns2(this)">Elsa</button>
+                 <button onclick="checkAns2(this)">Belle</button>
+                 <button onclick="checkAns2(this)">Jasmine</button>
+                 <button onclick="checkAns2(this)">Ariel</button>
+            
+                  <h3>What do I like more</h3>
+                 <p id="correctAns3"></p>
+                 <button onclick="checkAns3(this)">Spicy</button>
+                 <button onclick="checkAns3(this)">Sour</button>
+                 <button onclick="checkAns3(this)">Bitter</button>
+                 <button onclick="checkAns3(this)">Sweet</button>
+                
+                  <h3>Kritika's fictional crush</h3>
+                 <p id="correctAns4"></p>
+                 <button onclick="checkAns4(this)">Cat Noir</button>
+                 <button onclick="checkAns4(this)">Loid Forger</button>
+                 <button onclick="checkAns4(this)">Both</button>
+                 <button onclick="checkAns4(this)">None</button>
+                
+                 <h3>Her favourite Icecream flavour</h3>
+                 <p id="correctAns5"></p>
+                 <button onclick="checkAns5(this)">Chocolate</button>
+                 <button onclick="checkAns5(this)">Strawberry</button>
+                 <button onclick="checkAns5(this)">Butterscotch</button>
+                 <button onclick="checkAns5(this)">Cotton candy</button>
+                
+            </div>
+            <hr>
+            <button onclick = "showFinalScore()">Show Score</button>
+            <h2 id="scoreDisplay"></h2>
+            <p id="scoreMessage"></p>
+        </div>
+    </body>
+</html>
